@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 import os
 from langchain_core.tools import tool
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
 
 load_dotenv()
@@ -15,8 +15,8 @@ def triple(num:float) -> float:
 
 tools = [TavilySearch(max_results = 1), triple] 
 
-llm = ChatGoogleGenerativeAI(
-    model="gemini-2.0-flash", # Use a currently supported model name
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile", # One of the best models currently available
     temperature=0
 ).bind_tools(tools)
 
