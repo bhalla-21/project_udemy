@@ -1,8 +1,9 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
-
-llm = ChatOpenAI(temperature=0)
+from dotenv import load_dotenv
+load_dotenv()
+llm = ChatOpenAI(model="gpt-4o", temperature=0)
 
 
 class GradeDocuments(BaseModel):
