@@ -68,15 +68,15 @@ def test_hallucination_grader_answer_no() -> None:
     assert not res.binary_score
 
 
-# def test_router_to_vectorstore() -> None:
-#     question = "agent memory"
+def test_router_to_vectorstore() -> None:
+    question = "agent memory"
 
-#     res: RouteQuery = question_router.invoke({"question": question})
-#     assert res.datasource == "vectorstore"
+    res: RouteQuery = question_router.invoke({"question": question})
+    assert res.datasource == "vectorstore"
 
 
-# def test_router_to_websearch() -> None:
-#     question = "how to make pizza"
+def test_router_to_websearch() -> None:
+    question = "how to make pizza"
 
-#     res: RouteQuery = question_router.invoke({"question": question})
-#     assert res.datasource == "websearch"
+    res: RouteQuery = question_router.invoke({"question": question})
+    assert res.datasource == "websearch"

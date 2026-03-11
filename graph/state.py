@@ -1,4 +1,5 @@
-from typing import List, TypedDict
+from typing import Annotated, List, TypedDict
+from operator import add
 
 
 class GraphState(TypedDict):
@@ -15,4 +16,4 @@ class GraphState(TypedDict):
     question: str
     generation: str
     web_search: bool
-    documents: List[str]
+    documents: Annotated[List, add]
